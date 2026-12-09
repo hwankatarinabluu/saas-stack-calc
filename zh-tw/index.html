@@ -1,0 +1,855 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SaaS 訂閱健檢與軟體成本計算機 | CalcBench</title><meta name="description" content="在瀏覽器內健檢軟體訂閱費用。調整每席月費、付費及使用中席次，比較每月支出與全年可省金額。免註冊、不儲存資料，可複製總額摘要。"><meta name="robots" content="index, follow"><link rel="canonical" href="https://hwankatarinabluu.github.io/saas-stack-calc/zh-tw/"><meta property="og:type" content="website"><meta property="og:site_name" content="CalcBench"><meta property="og:title" content="SaaS 訂閱健檢與軟體成本計算機"><meta property="og:description" content="在瀏覽器內健檢軟體訂閱費用。調整每席月費、付費及使用中席次，比較每月支出與全年可省金額。免註冊、不儲存資料，可複製總額摘要。"><meta property="og:url" content="https://hwankatarinabluu.github.io/saas-stack-calc/zh-tw/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="SaaS 訂閱健檢與軟體成本計算機"><meta name="twitter:description" content="在瀏覽器內健檢軟體訂閱費用。調整每席月費、付費及使用中席次，比較每月支出與全年可省金額。免註冊、不儲存資料，可複製總額摘要。"><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SaaS 訂閱健檢與軟體成本計算機",
+  "url": "https://hwankatarinabluu.github.io/saas-stack-calc/zh-tw/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "zh-Hant",
+  "description": "在瀏覽器內健檢軟體訂閱費用。調整每席月費、付費及使用中席次，比較每月支出與全年可省金額。免註冊、不儲存資料，可複製總額摘要。",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "CalcBench",
+    "url": "https://hwankatarinabluu.github.io/calcbench/"
+  }
+}
+  </script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "可省金額如何計算？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "每月支出為每席月費乘以付費席次。每月可省金額為單價乘以閒置席次，每年可省金額則為每月金額乘以 12。估算未含稅費、手續費、最低承諾及取消條款。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "年繳訂閱應如何輸入？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "將每席年費除以 12，輸入換算後的月費。再填入付費席次及實際需要的席次。變更訂閱前請確認續約日及合約條款。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "這個工具會取消訂閱或儲存資料嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不會。本工具僅在瀏覽器內估算費用，不連接帳號、不取消訂閱，也不儲存輸入。複製按鈕只分享總額及計算機連結，不含訂閱名稱。"
+      }
+    }
+  ],
+  "inLanguage": "zh-Hant"
+}
+  </script><style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --ink: #0f172a;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+      --indigo-border: #c7d2fe;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px -12px rgba(15, 23, 42, 0.14);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 24px;
+      }
+    }
+
+    /* Cross-Navigation Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 58px;
+      padding: 8px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-muted);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    /* Hero */
+    .page-header {
+      padding: 28px 0 20px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .pill-privacy {
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .pill-year {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .page-header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.55rem, 3.4vw, 2.35rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+
+    .page-subtitle {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 0.98rem;
+      max-width: 68ch;
+    }
+
+    /* Main Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+      padding-bottom: 36px;
+    }
+
+    @media (min-width: 960px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        gap: 24px;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    @media (min-width: 640px) {
+      .panel {
+        padding: 24px;
+      }
+    }
+
+    .results-sticky {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    @media (min-width: 960px) {
+      .results-sticky {
+        position: sticky;
+        top: 74px;
+      }
+    }
+
+    .panel-title {
+      margin: 0 0 4px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .panel-desc {
+      margin: 0 0 18px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .form-section {
+      padding-top: 16px;
+      margin-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .form-section:first-of-type {
+      padding-top: 0;
+      margin-top: 0;
+      border-top: 0;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    /* Share Action */
+    .share-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-share {
+      flex: 1 1 220px;
+      min-height: 46px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 0;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-share:hover {
+      background: #1e293b;
+      transform: translateY(-1px);
+    }
+
+    .btn-reset {
+      min-height: 46px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover {
+      background: var(--surface-muted);
+      color: var(--ink);
+    }
+
+    /* Affiliate Stack Section */
+    .section-block {
+      margin-bottom: 32px;
+    }
+
+    .section-heading {
+      margin: 0 0 6px;
+      font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      margin: 0 0 16px;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    .disclosure-box {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+    }
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .stack-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 960px) {
+      .stack-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .stack-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.15s ease, transform 0.14s ease;
+    }
+
+    .stack-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .stack-cat {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+
+    .stack-card h3 {
+      margin: 0 0 5px;
+      font-size: 0.98rem;
+    }
+
+    .stack-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+    }
+
+    .stack-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .faq-item summary {
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after {
+      content: "-";
+    }
+
+    .faq-item p {
+      margin: 10px 0 0;
+      font-size: 0.89rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px 0;
+      margin-top: 16px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-dark);
+    }
+
+    .footer-note {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+
+    .workspace { grid-template-columns: 1fr; }
+    .audit-rows { display: grid; gap: 20px; }
+    .audit-row { margin: 0; padding: 16px 0 0; border: 0; border-top: 1px solid var(--border); min-width: 0; }
+    .audit-row legend { font-weight: 700; font-size: .85rem; color: var(--ink-secondary); padding: 0 8px 0 0; }
+    .audit-fields { display: grid; grid-template-columns: 2fr 1.4fr 1fr 1fr; gap: 10px; }
+    .audit-fields label { display: grid; gap: 6px; font-size: .78rem; font-weight: 700; min-width: 0; }
+    .audit-fields input { width: 100%; min-width: 0; min-height: 44px; padding: 9px 10px; border: 1px solid var(--ink-muted); border-radius: var(--radius-sm); font: inherit; font-size: .9rem; color: var(--ink); background: var(--surface); }
+    .audit-fields input[aria-invalid="true"] { border-color: #b91c1c; }
+    .row-total { display: flex; justify-content: space-between; gap: 12px; margin: 10px 0 0; font-size: .8rem; color: var(--ink-secondary); }
+    .audit-error { color: #b91c1c; margin: 8px 0 0; font-size: .82rem; }
+    .audit-error:empty { display: none; }
+    .btn-share:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+    textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .audit-actions { margin-top: 22px; }
+    .audit-summary { display: grid; gap: 18px; }
+    .audit-highlight { background: var(--emerald-soft); border-color: var(--emerald-border); }
+    .audit-amount { font-size: clamp(2.4rem, 5vw, 3.3rem); font-weight: 800; line-height: 1.15; letter-spacing: -.04em; color: var(--emerald-dark); margin: 16px 0 4px; }
+    .audit-summary dl { margin: 0; }
+    .audit-summary dl div { display: flex; justify-content: space-between; gap: 18px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .audit-summary dt { color: var(--ink-secondary); font-size: .88rem; }
+    .audit-summary dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .audit-note { font-size: .82rem; color: var(--ink-secondary); margin: 12px 0 0; }
+    #shareStatus { font-size: .85rem; min-height: 1.5em; color: var(--ink-secondary); margin: 8px 0 0; }
+    #shareFallback { width: 100%; min-height: 130px; margin-top: 10px; font: inherit; font-size: .85rem; }
+    .audit-results { padding-bottom: 20px; }
+    .skip-link { position: absolute; top: -100px; left: 16px; z-index: 120; background: var(--surface); padding: 12px; }
+    .skip-link:focus { top: 4px; }
+    @media(min-width:1080px) { .workspace { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); } }
+    @media(max-width:639px) { .audit-fields { grid-template-columns: 1fr 1fr; } .audit-fields label:first-child { grid-column: 1 / -1; } .audit-fields label:nth-child(2) { grid-column: 1 / -1; } .row-total { flex-wrap: wrap; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; scroll-behavior:auto!important; } }
+</style>
+  <meta property="og:locale" content="zh_TW">
+<!-- I18N_HREFLANG_START -->
+  <link rel="alternate" hreflang="en" href="https://hwankatarinabluu.github.io/saas-stack-calc/">
+  <link rel="alternate" hreflang="ja" href="https://hwankatarinabluu.github.io/saas-stack-calc/ja/">
+  <link rel="alternate" hreflang="es-419" href="https://hwankatarinabluu.github.io/saas-stack-calc/es-419/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://hwankatarinabluu.github.io/saas-stack-calc/zh-tw/">
+  <link rel="alternate" hreflang="x-default" href="https://hwankatarinabluu.github.io/saas-stack-calc/">
+  <!-- I18N_HREFLANG_END -->
+<!-- I18N_STYLE_START -->
+  <style data-i18n-switcher="true">
+    .cb-lang-bar{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:8px 12px;background:rgba(15,23,42,.95);border-bottom:1px solid rgba(148,163,184,.2);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:12px;line-height:1.2;position:relative;z-index:90;box-sizing:border-box;width:100%;}
+    .cb-lang-bar__label{color:#94a3b8;font-weight:600;margin-right:2px;user-select:none;}
+    .cb-lang-bar__link{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;color:#e2e8f0;text-decoration:none;border:1px solid rgba(148,163,184,.28);background:rgba(30,41,59,.65);transition:background .15s ease,border-color .15s ease,color .15s ease;white-space:nowrap;font-weight:500;}
+    .cb-lang-bar__link:hover{background:rgba(59,130,246,.22);border-color:rgba(96,165,250,.65);color:#fff;}
+    .cb-lang-bar__link[aria-current="page"]{background:#2563eb;border-color:#3b82f6;color:#fff;font-weight:700;}
+    .cb-legal-top{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:7px 14px;background:#fefce8;border-bottom:1px solid #fde68a;color:#713f12;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:12px;line-height:1.45;text-align:center;box-sizing:border-box;width:100%;}
+    .cb-legal-top__badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:#854d0e;color:#fff;font-weight:700;font-size:11px;white-space:nowrap;}
+    .cb-legal-footer{max-width:1120px;margin:20px auto 28px;padding:16px 18px;border-radius:12px;background:#f8fafc;border:1px solid #cbd5e1;color:#334155;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:12px;line-height:1.55;box-sizing:border-box;}
+    .cb-legal-footer__title{margin:0 0 8px;font-size:12.5px;font-weight:700;color:#0f172a;}
+    .cb-legal-footer__list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;}
+    @media (max-width:420px){.cb-lang-bar{padding:6px 8px;gap:4px;}.cb-lang-bar__link{padding:4px 7px;font-size:11.5px;}.cb-legal-top{padding:6px 10px;font-size:11.5px;}}
+  </style>
+  <!-- I18N_STYLE_END -->
+</head><body>
+<!-- I18N_SWITCHER_START -->
+<nav class="cb-lang-bar" aria-label="選擇語言"><span class="cb-lang-bar__label" aria-hidden="true">&#127760;</span><a class="cb-lang-bar__link" href="https://hwankatarinabluu.github.io/saas-stack-calc/" hreflang="en" lang="en">EN</a><a class="cb-lang-bar__link" href="https://hwankatarinabluu.github.io/saas-stack-calc/ja/" hreflang="ja" lang="ja">日本語</a><a class="cb-lang-bar__link" href="https://hwankatarinabluu.github.io/saas-stack-calc/es-419/" hreflang="es-419" lang="es-419">Español</a><a class="cb-lang-bar__link" href="https://hwankatarinabluu.github.io/saas-stack-calc/zh-tw/" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a></nav>
+<!-- I18N_SWITCHER_END -->
+<!-- I18N_COMPLIANCE_TOP_START -->
+<div class="cb-legal-top" role="note" data-legal-lang="zh-tw"><span class="cb-legal-top__badge">【廣告／聯盟行銷揭露】</span><span>本頁包含合作推廣連結（公平交易法透明揭露）。本工具為獨立網站，與 OpenAI、Anthropic、Google、IRS 無官方合作關係。</span></div>
+<!-- I18N_COMPLIANCE_TOP_END -->
+<!-- Design brief: web; reuse approved ai-cost-calc tokens, native form controls and 2-column/1-column pattern at source HEAD cbf7475. No library migration. User: software subscriber; entry: hub; goal: compare paid vs active seats before renewal. Flow: edit monthly-equivalent price and seats -> inspect unused-seat savings -> copy aggregate summary. Back: hub navigation; resume: edits remain in the open tab; reload discards inputs by privacy design. Errors preserve entries and suppress totals/share. No async backend, account access or cancellations. Missing catalog components: none. Button focus/disabled/copy success/failure and input filled/error states are native. Static page: no decorative motion; immediate calculation feedback. Design evidence: /tmp/revenue-studio-proof/ai-cost-baseline.png, saas-clay.png, saas-a2ui-v1.json; original UI approved baseline reused. Stageshow checks: avoid crowding and repeated boxes; one savings focal value; native labels; no filler. A2UI mapping: Row/Column -> fieldset/grid, TextField -> labeled native input, Button -> existing button classes, Text -> semantic heading/output; no renderer dependency. Accessible input boundary reuses ink-muted. Verification: local cold-start EN/JA/zh-Hant/es-419 interactions passed at 1440, 390 and 320 widths; exact cents, invalid/empty states, focus, FAQ, clipboard rejection recovery and aggregate-only sharing passed. Network log shows zero external requests and zero runtime exceptions. Two builds produced identical 20 pages and sitemap with 100 alternates. Physical devices, screen readers and Figma were not checked. --><a class="skip-link" href="#audit">跳至計算機</a><header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="https://hwankatarinabluu.github.io/calcbench/zh-tw/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+            <line x1="8" y1="6" x2="16" y2="6"></line>
+            <line x1="8" y1="11" x2="10" y2="11"></line>
+            <line x1="14" y1="11" x2="16" y2="11"></line>
+            <line x1="8" y1="16" x2="16" y2="16"></line>
+          </svg>
+        </span>
+        <span>CalcBench</span>
+      </a>
+      <nav class="nav-links" aria-label="CalcBench Navigation">
+        <a class="nav-link" href="https://hwankatarinabluu.github.io/calcbench/zh-tw/">首頁</a>
+        <a class="nav-link" href="https://hwankatarinabluu.github.io/ai-cost-calc/zh-tw/">AI 成本</a>
+        <a class="nav-link" href="https://hwankatarinabluu.github.io/us-tax-2026/zh-tw/">美國節稅 2026</a>
+        <a class="nav-link" href="https://hwankatarinabluu.github.io/japan-korea-trip-calc/zh-tw/">日韓旅遊預算</a>
+      <a class="nav-link active" href="https://hwankatarinabluu.github.io/saas-stack-calc/zh-tw/" aria-current="page">SaaS 健檢</a></nav>
+    </div>
+  </header>
+<main class="container" id="audit">
+<section class="page-header"><div class="badge-row"><span class="pill-badge pill-year">訂閱健檢</span><span class="pill-badge pill-privacy">100% 瀏覽器內運算 · 單價可調整</span></div><h1>SaaS 訂閱健檢與軟體成本計算機</h1><p class="page-subtitle">掌握軟體總成本，在下次續約前找出閒置席次。</p></section>
+<div class="workspace">
+<section class="panel" aria-labelledby="auditHeading"><h2 class="panel-title" id="auditHeading">你的訂閱組合</h2><p class="panel-desc">數字僅為示例，請改填帳單金額。年繳方案請輸入每席年費除以 12 的金額。</p>
+<form id="auditForm" novalidate><div class="audit-rows" id="auditRows"><fieldset class="audit-row" data-row><legend><span>訂閱</span> <span data-row-number>1</span></legend><div class="audit-fields">
+<label><span>訂閱名稱</span><input data-field="name" type="text" maxlength="80" placeholder="名稱（選填）" aria-describedby="rowError1"></label>
+<label><span>每席月費（USD）</span><input data-field="price" type="number" min="0" max="1000000" step="0.01" value="20" required inputmode="decimal" aria-describedby="rowError1"></label>
+<label><span>付費席次</span><input data-field="paid" type="number" min="0" max="100000" step="1" value="1" required inputmode="numeric" aria-describedby="rowError1"></label>
+<label><span>使用中席次</span><input data-field="active" type="number" min="0" max="100000" step="1" value="1" required inputmode="numeric" aria-describedby="rowError1"></label>
+</div><p class="audit-error" id="rowError1" data-error></p><p class="row-total"><span><span>每月支出</span>: <strong data-row-spend>$0.00</strong></span><span><span>每月可省金額</span>: <strong data-row-saving>$0.00</strong></span></p></fieldset><fieldset class="audit-row" data-row><legend><span>訂閱</span> <span data-row-number>2</span></legend><div class="audit-fields">
+<label><span>訂閱名稱</span><input data-field="name" type="text" maxlength="80" placeholder="名稱（選填）" aria-describedby="rowError2"></label>
+<label><span>每席月費（USD）</span><input data-field="price" type="number" min="0" max="1000000" step="0.01" value="12" required inputmode="decimal" aria-describedby="rowError2"></label>
+<label><span>付費席次</span><input data-field="paid" type="number" min="0" max="100000" step="1" value="5" required inputmode="numeric" aria-describedby="rowError2"></label>
+<label><span>使用中席次</span><input data-field="active" type="number" min="0" max="100000" step="1" value="3" required inputmode="numeric" aria-describedby="rowError2"></label>
+</div><p class="audit-error" id="rowError2" data-error></p><p class="row-total"><span><span>每月支出</span>: <strong data-row-spend>$0.00</strong></span><span><span>每月可省金額</span>: <strong data-row-saving>$0.00</strong></span></p></fieldset><fieldset class="audit-row" data-row><legend><span>訂閱</span> <span data-row-number>3</span></legend><div class="audit-fields">
+<label><span>訂閱名稱</span><input data-field="name" type="text" maxlength="80" placeholder="名稱（選填）" aria-describedby="rowError3"></label>
+<label><span>每席月費（USD）</span><input data-field="price" type="number" min="0" max="1000000" step="0.01" value="15" required inputmode="decimal" aria-describedby="rowError3"></label>
+<label><span>付費席次</span><input data-field="paid" type="number" min="0" max="100000" step="1" value="3" required inputmode="numeric" aria-describedby="rowError3"></label>
+<label><span>使用中席次</span><input data-field="active" type="number" min="0" max="100000" step="1" value="1" required inputmode="numeric" aria-describedby="rowError3"></label>
+</div><p class="audit-error" id="rowError3" data-error></p><p class="row-total"><span><span>每月支出</span>: <strong data-row-spend>$0.00</strong></span><span><span>每月可省金額</span>: <strong data-row-saving>$0.00</strong></span></p></fieldset><fieldset class="audit-row" data-row><legend><span>訂閱</span> <span data-row-number>4</span></legend><div class="audit-fields">
+<label><span>訂閱名稱</span><input data-field="name" type="text" maxlength="80" placeholder="名稱（選填）" aria-describedby="rowError4"></label>
+<label><span>每席月費（USD）</span><input data-field="price" type="number" min="0" max="1000000" step="0.01" value="10" required inputmode="decimal" aria-describedby="rowError4"></label>
+<label><span>付費席次</span><input data-field="paid" type="number" min="0" max="100000" step="1" value="1" required inputmode="numeric" aria-describedby="rowError4"></label>
+<label><span>使用中席次</span><input data-field="active" type="number" min="0" max="100000" step="1" value="0" required inputmode="numeric" aria-describedby="rowError4"></label>
+</div><p class="audit-error" id="rowError4" data-error></p><p class="row-total"><span><span>每月支出</span>: <strong data-row-spend>$0.00</strong></span><span><span>每月可省金額</span>: <strong data-row-saving>$0.00</strong></span></p></fieldset></div><div class="audit-actions share-row"><button class="btn-reset" type="button" id="addRow">新增訂閱</button></div></form><p class="audit-note">付費席次設為 0 可排除該訂閱。使用中席次不得超過付費席次。</p></section>
+<section class="audit-summary" aria-label="健檢結果"><div class="panel audit-highlight" aria-live="polite" aria-atomic="true"><h2 class="panel-title">每年可省金額</h2><p class="audit-amount" id="annualSaving">$768.00</p><p class="audit-note" id="auditState">續約前請檢查閒置席次。</p></div>
+<div class="panel audit-results"><h2 class="panel-title">費用摘要</h2><dl><div><dt>每月支出</dt><dd id="monthlySpend">$135.00</dd></div><div><dt>每年支出</dt><dd id="annualSpend">$1,620.00</dd></div><div><dt>每月可省金額</dt><dd id="monthlySaving">$64.00</dd></div><div><dt>僅保留使用席次的月費</dt><dd id="optimizedSpend">$71.00</dd></div><div><dt>閒置席次</dt><dd id="unusedSeats">5</dd></div></dl><p class="audit-note">僅供估算，並假設閒置席次可移除。請確認稅費、最低承諾、續約日及取消條款。</p><div class="audit-actions share-row"><button class="btn-share" type="button" id="copyShareBtn">複製健檢摘要</button></div><p id="shareStatus" role="status" aria-live="polite"></p><textarea id="shareFallback" aria-label="待複製的健檢摘要" readonly hidden></textarea><p class="audit-note">僅複製總額及計算機連結，不會分享訂閱名稱。</p></div></section></div>
+<section class="section-block" aria-labelledby="stackHeading"><h2 class="section-heading" id="stackHeading">更換工具前先比較</h2><p class="section-sub">請至供應商網站比較功能及合約條款。</p><p class="disclosure-box">聯盟行銷揭露：部分合作連結可能帶來分潤，不增加你的費用，也不影響健檢結果。</p><div class="stack-grid">
+<a class="stack-card" data-affiliate-key="notion" href="https://www.notion.so/" target="_blank" rel="noopener noreferrer sponsored"><h3>Notion</h3><p>工作空間與文件</p><span class="stack-link">前往供應商網站</span></a>
+<a class="stack-card" data-affiliate-key="make" href="https://www.make.com/" target="_blank" rel="noopener noreferrer sponsored"><h3>Make</h3><p>工作流程自動化</p><span class="stack-link">前往供應商網站</span></a>
+<a class="stack-card" data-affiliate-key="digitalocean" href="https://www.digitalocean.com/" target="_blank" rel="noopener noreferrer sponsored"><h3>DigitalOcean</h3><p>雲端主機</p><span class="stack-link">前往供應商網站</span></a></div></section>
+<section class="section-block" aria-labelledby="faqHeading"><h2 class="section-heading" id="faqHeading">常見問題</h2><div class="faq-grid"><details class="faq-item"><summary>可省金額如何計算？</summary><p>每月支出為每席月費乘以付費席次。每月可省金額為單價乘以閒置席次，每年可省金額則為每月金額乘以 12。估算未含稅費、手續費、最低承諾及取消條款。</p></details><details class="faq-item"><summary>年繳訂閱應如何輸入？</summary><p>將每席年費除以 12，輸入換算後的月費。再填入付費席次及實際需要的席次。變更訂閱前請確認續約日及合約條款。</p></details><details class="faq-item"><summary>這個工具會取消訂閱或儲存資料嗎？</summary><p>不會。本工具僅在瀏覽器內估算費用，不連接帳號、不取消訂閱，也不儲存輸入。複製按鈕只分享總額及計算機連結，不含訂閱名稱。</p></details></div></section>
+</main><footer class="footer"><div class="container"><p>CalcBench · 免費瀏覽器工具</p><a href="https://hwankatarinabluu.github.io/calcbench/zh-tw/">所有工具</a></div></footer>
+<!-- I18N_COMPLIANCE_FOOTER_START -->
+<aside class="cb-legal-footer" role="note" aria-label="法令揭露、隱私保護與免責聲明（台灣／香港：公平交易法）" data-legal-footer="zh-tw"><p class="cb-legal-footer__title">法令揭露、隱私保護與免責聲明（台灣／香港：公平交易法）</p><ul class="cb-legal-footer__list"><li>公平交易法揭露：【廣告／聯盟行銷揭露】本頁包含合作推廣連結。透過推薦連結申辦或預訂可能為 CalcBench 帶來分潤，但不會增加你的任何費用，亦不影響計算公式的客觀性。</li><li>隱私保護：100% 本機瀏覽器運算，不使用 Cookie、不載入第三方分析追蹤或外部 CDN／字型，也不永久儲存任何資料；輸入內容僅暫存於瀏覽器記憶體，關閉分頁即銷毀。</li><li>商標非關聯聲明：本工具為獨立開發之免費試算工具，與 OpenAI、Anthropic、Google 或美國 IRS 無從屬或官方合作關係。</li><li>使用地區聲明：本服務針對非歐盟地區（美國、日本、台灣／香港及美洲）使用者設計，並非為歐盟／歐洲經濟區（EEA）境內使用而提供。</li></ul></aside>
+<!-- I18N_COMPLIANCE_FOOTER_END -->
+<script>
+// Replace public provider URLs with approved partner URLs when available.
+window.AFFILIATE_LINKS = window.AFFILIATE_LINKS || { notion: "https://www.notion.so/", make: "https://www.make.com/", digitalocean: "https://www.digitalocean.com/" };
+(function () {
+  var rows = document.getElementById('auditRows');
+  var template = rows.firstElementChild.cloneNode(true);
+  var totals = null;
+  var money = new Intl.NumberFormat(document.documentElement.lang || 'en', { style: 'currency', currency: 'USD' });
+  function render() {
+    var spend = 0, saving = 0, unused = 0, valid = true;
+    Array.from(rows.children).forEach(function (row) {
+      var fields = ['price', 'paid', 'active'].map(function (key) { return row.querySelector('[data-field="' + key + '"]'); });
+      var values = fields.map(function (field) { return field.valueAsNumber; });
+      var rowValid = fields.every(function (field) { return field.validity.valid && Number.isFinite(field.valueAsNumber); });
+      var excess = Number.isFinite(values[1]) && Number.isFinite(values[2]) && values[2] > values[1];
+      fields.forEach(function (field, i) { field.setAttribute('aria-invalid', String(!field.validity.valid || !Number.isFinite(values[i]) || (i === 2 && excess))); });
+      rowValid = rowValid && !excess;
+      row.querySelector('[data-error]').textContent = excess ? 'Active seats cannot exceed paid seats.' : rowValid ? '' : 'Enter a non-negative price and whole seat counts within the limits.';
+      var rowSpend = rowValid ? Math.round(values[0] * 100) * values[1] : 0;
+      var rowSaving = rowValid ? Math.round(values[0] * 100) * (values[1] - values[2]) : 0;
+      row.querySelector('[data-row-spend]').textContent = rowValid ? money.format(rowSpend / 100) : '—';
+      row.querySelector('[data-row-saving]').textContent = rowValid ? money.format(rowSaving / 100) : '—';
+      spend += rowSpend; saving += rowSaving; unused += rowValid ? values[1] - values[2] : 0;
+      valid = valid && rowValid;
+    });
+    totals = valid ? { spend: spend / 100, saving: saving / 100, unused: unused } : null;
+    [['monthlySpend', spend], ['annualSpend', spend * 12], ['monthlySaving', saving], ['annualSaving', saving * 12], ['optimizedSpend', spend - saving]].forEach(function (pair) {
+      document.getElementById(pair[0]).textContent = valid ? money.format(pair[1] / 100) : '—';
+    });
+    document.getElementById('unusedSeats').textContent = valid ? String(unused) : '—';
+    document.getElementById('auditState').textContent = !valid ? 'Fix the highlighted inputs to see your audit.' : spend === 0 ? 'No subscription spend entered.' : saving === 0 ? 'No unused seats in this scenario.' : 'Review unused seats before renewal.';
+    document.getElementById('copyShareBtn').disabled = !valid;
+    document.getElementById('shareStatus').textContent = '';
+    document.getElementById('shareFallback').hidden = true;
+  }
+  function translate(text) {
+    var config = window.__CALCBENCH_I18N__;
+    return config && config.phrases.find(function (pair) { return pair[0] === text; })?.[1] || text;
+  }
+  rows.addEventListener('input', function (event) { if (event.target.dataset.field !== 'name') render(); });
+  document.getElementById('auditForm').addEventListener('submit', function (event) { event.preventDefault(); });
+  document.getElementById('addRow').addEventListener('click', function () {
+    var row = template.cloneNode(true), index = rows.children.length + 1;
+    row.querySelector('[data-row-number]').textContent = String(index);
+    row.querySelector('[data-error]').id = 'rowError' + index;
+    row.querySelectorAll('input').forEach(function (input) { input.value = input.dataset.field === 'name' ? '' : '0'; input.setAttribute('aria-describedby', 'rowError' + index); });
+    // Clone localized labels from the visible row, including accessible attributes.
+    row.querySelector('legend span').textContent = rows.firstElementChild.querySelector('legend span').textContent;
+    row.querySelectorAll('label').forEach(function (label, i) { label.querySelector('span').textContent = rows.firstElementChild.querySelectorAll('label')[i].querySelector('span').textContent; });
+    row.querySelector('[data-field="name"]').placeholder = rows.firstElementChild.querySelector('[data-field="name"]').placeholder;
+    rows.appendChild(row); render(); row.querySelector('input').focus();
+  });
+  document.getElementById('copyShareBtn').addEventListener('click', async function () {
+    if (!totals) return;
+    var url = window.__CALCBENCH_I18N__?.canonicalUrl || 'https://hwankatarinabluu.github.io/saas-stack-calc/';
+    var text = translate('SaaS subscription audit') + '\n' + translate('Monthly spend') + ': ' + money.format(totals.spend) + '\n' + translate('Potential annual savings') + ': ' + money.format(totals.saving * 12) + '\n' + translate('Estimate only. Check contract terms.') + '\n' + url;
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('clipboard_unavailable');
+      await navigator.clipboard.writeText(text);
+      document.getElementById('shareStatus').textContent = translate('Audit summary copied.');
+    } catch (_) {
+      var fallback = document.getElementById('shareFallback'); fallback.value = text; fallback.hidden = false; fallback.focus(); fallback.select();
+      document.getElementById('shareStatus').textContent = translate('Copy is unavailable. Select and copy the summary below.');
+    }
+  });
+  document.querySelectorAll('[data-affiliate-key]').forEach(function (link) {
+    var href = window.AFFILIATE_LINKS[link.dataset.affiliateKey];
+    try { var url = new URL(href); if (url.protocol === 'https:') link.href = url.href; } catch (_) { /* Keep the public provider URL. */ }
+  });
+  render();
+})();</script><!-- I18N_RUNTIME_START -->
+<script data-i18n-runtime="true">
+(function(){
+  var CFG = {"lang":"zh-tw","htmlLang":"zh-Hant","site":"saas-stack-calc","canonicalUrl":"https://hwankatarinabluu.github.io/saas-stack-calc/zh-tw/","enUrl":"https://hwankatarinabluu.github.io/saas-stack-calc/","baseOrigin":"https://hwankatarinabluu.github.io","pathPrefix":"zh-tw/","siteSlugs":["calcbench","ai-cost-calc","us-tax-2026","japan-korea-trip-calc","saas-stack-calc"],"sharePrefix":"SaaS 訂閱健檢","copiedToast":"已複製健檢摘要。","phrases":[["Monthly spend equals the monthly price per seat multiplied by paid seats. Potential monthly savings equal the price multiplied by unused seats. Annual savings equal monthly savings multiplied by 12. These are estimates before taxes, fees, minimum commitments, and cancellation terms.","每月支出為每席月費乘以付費席次。每月可省金額為單價乘以閒置席次，每年可省金額則為每月金額乘以 12。估算未含稅費、手續費、最低承諾及取消條款。"],["No. This tool only estimates costs in your browser. It does not connect to accounts, cancel subscriptions, or store your inputs. The copy button shares aggregate totals and the calculator link, without subscription names.","不會。本工具僅在瀏覽器內估算費用，不連接帳號、不取消訂閱，也不儲存輸入。複製按鈕只分享總額及計算機連結，不含訂閱名稱。"],["Divide the annual per-seat bill by 12 and enter that monthly equivalent. Enter paid seats and the seats you actually need. Check renewal dates and contract terms before changing a subscription.","將每席年費除以 12，輸入換算後的月費。再填入付費席次及實際需要的席次。變更訂閱前請確認續約日及合約條款。"],["Audit monthly software spend and find savings from unused seats. Edit per-seat prices and paid versus active seats to compare monthly and annual costs.","檢視每月軟體支出並找出閒置席次的可省金額。調整單價、付費與使用席次，比較每月及全年費用。"],["Affiliate disclosure: some partner links may earn a commission at no extra cost to you. These links do not change your audit results.","聯盟行銷揭露：部分合作連結可能帶來分潤，不增加你的費用，也不影響健檢結果。"],["Illustrative sample only. Replace these numbers with your bills. For annual plans, enter the annual price per seat divided by 12.","數字僅為示例，請改填帳單金額。年繳方案請輸入每席年費除以 12 的金額。"],["Estimate only. Savings assume unused seats can be removed. Check taxes, contract minimums, renewal dates, and cancellation terms.","僅供估算，並假設閒置席次可移除。請確認稅費、最低承諾、續約日及取消條款。"],["Set paid seats to zero to exclude a subscription. Keep active seats at or below paid seats.","付費席次設為 0 可排除該訂閱。使用中席次不得超過付費席次。"],["Only totals and the calculator link are copied. Subscription names stay private.","僅複製總額及計算機連結，不會分享訂閱名稱。"],["See what your software stack costs. Find unused seats before your next renewal.","掌握軟體總成本，在下次續約前找出閒置席次。"],["Enter a non-negative price and whole seat counts within the limits.","請輸入非負金額及範圍內的整數席次。"],["Compare features and contract terms on the provider website.","請至供應商網站比較功能及合約條款。"],["Copy is unavailable. Select and copy the summary below.","無法自動複製。請選取並複製下方摘要。"],["Does this tool cancel subscriptions or store my data?","這個工具會取消訂閱或儲存資料嗎？"],["SaaS Subscription Audit \u0026 Stack Cost Calculator","SaaS 訂閱健檢與軟體成本計算機"],["What should I enter for an annual subscription?","年繳訂閱應如何輸入？"],["Fix the highlighted inputs to see your audit.","請修正標示的輸入欄位以查看結果。"],["Active seats cannot exceed paid seats.","使用中席次不得超過付費席次。"],["How are potential savings calculated?","可省金額如何計算？"],["Estimate only. Check contract terms.","僅供估算。請確認合約條款。"],["Review unused seats before renewal.","續約前請檢查閒置席次。"],["Review your tools before you switch","更換工具前先比較"],["100% Browser-Side · Editable Rates","100% 瀏覽器內運算 · 單價可調整"],["No unused seats in this scenario.","此情境沒有閒置席次。"],["Monthly cost with active seats","僅保留使用席次的月費"],["No subscription spend entered.","尚未輸入訂閱支出。"],["CalcBench · Free browser tools","CalcBench · 免費瀏覽器工具"],["Workspace and documentation","工作空間與文件"],["Monthly price / seat (USD)","每席月費（USD）"],["Open SaaS Audit Calculator","開啟 SaaS 健檢計算機"],["Frequently asked questions","常見問題"],["Potential monthly savings","每月可省金額"],["Potential annual savings","每年可省金額"],["Your subscription stack","你的訂閱組合"],["SaaS subscription audit","SaaS 訂閱健檢"],["Audit summary to copy","待複製的健檢摘要"],["Audit summary copied.","已複製健檢摘要。"],["Editable Seat Pricing","可調整席次單價"],["Workflow automation","工作流程自動化"],["4 Interactive Tools","4 款互動計算工具"],["Skip to calculator","跳至計算機"],["Subscription audit","訂閱健檢"],["Copy audit summary","複製健檢摘要"],["Japan \u0026 Korea Trip","日韓旅遊預算"],["Subscription name","訂閱名稱"],["Your cost summary","費用摘要"],["Unused Seat Audit","閒置席次健檢"],["Add subscription","新增訂閱"],["Visit provider","前往供應商網站"],["Software Costs","軟體成本"],["Annual Savings","全年可省金額"],["Monthly spend","每月支出"],["Cloud hosting","雲端主機"],["Optional name","名稱（選填）"],["Audit results","健檢結果"],["Active seats","使用中席次"],["Annual spend","每年支出"],["Unused seats","閒置席次"],["Subscription","訂閱"],["US Tax 2026","美國節稅 2026"],["SaaS Audit","SaaS 健檢"],["Paid seats","付費席次"],["All Tools","所有工具"],["AI Cost","AI 成本"],["Hub","首頁"]],"patterns":[]};
+  window.__CALCBENCH_I18N__ = CFG;
+  var compiledPatterns = (CFG.patterns || []).map(function(p){ return [new RegExp(p[0], p[2] || 'g'), p[1]]; });
+  function translateString(str) {
+    if (typeof str !== 'string' || !str.trim()) return str;
+    var lead = (str.match(/^\s*/) || [''])[0];
+    var trail = (str.match(/\s*$/) || [''])[0];
+    var collapsed = str.trim().replace(/\s+/g, ' ');
+    for (var i = 0; i < CFG.phrases.length; i++) {
+      if (collapsed === CFG.phrases[i][0]) return lead + CFG.phrases[i][1] + trail;
+    }
+    var out = str;
+    for (var j = 0; j < CFG.phrases.length; j++) {
+      if (out.indexOf(CFG.phrases[j][0]) !== -1) {
+        out = out.split(CFG.phrases[j][0]).join(CFG.phrases[j][1]);
+      }
+    }
+    for (var k = 0; k < compiledPatterns.length; k++) {
+      out = out.replace(compiledPatterns[k][0], compiledPatterns[k][1]);
+    }
+    return out;
+  }
+  function localizeUrlText(str) {
+    if (typeof str !== 'string') return str;
+    var out = str;
+    for (var i = 0; i < CFG.siteSlugs.length; i++) {
+      var base = CFG.baseOrigin + '/' + CFG.siteSlugs[i] + '/';
+      var localized = base + CFG.pathPrefix;
+      if (out.indexOf(base) !== -1 && out.indexOf(localized) === -1) {
+        out = out.split(base).join(localized);
+      }
+    }
+    return out;
+  }
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    var origWrite = navigator.clipboard.writeText.bind(navigator.clipboard);
+    navigator.clipboard.writeText = function(text) {
+      var localized = localizeUrlText(translateString(String(text || '')));
+      return origWrite(localized);
+    };
+  }
+  var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, CODE: 1, PRE: 1 };
+  var translating = false;
+  function walkNode(root) {
+    if (!root) return;
+    if (root.nodeType === 3) {
+      var parent = root.parentElement;
+      if (!parent || SKIP_TAGS[parent.tagName] || parent.closest('.cb-lang-bar, .cb-legal-top, .cb-legal-footer')) return;
+      var next = translateString(root.nodeValue);
+      if (next !== root.nodeValue) root.nodeValue = next;
+      return;
+    }
+    if (root.nodeType !== 1) return;
+    if (SKIP_TAGS[root.tagName] || (root.classList && (root.classList.contains('cb-lang-bar') || root.classList.contains('cb-legal-top') || root.classList.contains('cb-legal-footer')))) return;
+    if (root.tagName === 'A' && root.hasAttribute('href')) {
+      var href = root.getAttribute('href');
+      var nextHref = localizeUrlText(href);
+      if (nextHref !== href) root.setAttribute('href', nextHref);
+    }
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var n;
+    while ((n = walker.nextNode())) {
+      var p = n.parentElement;
+      if (!p || SKIP_TAGS[p.tagName] || p.closest('.cb-lang-bar, .cb-legal-top, .cb-legal-footer')) continue;
+      var v = translateString(n.nodeValue);
+      if (v !== n.nodeValue) n.nodeValue = v;
+    }
+  }
+  function runPass(target) {
+    if (translating) return;
+    translating = true;
+    try { walkNode(target || document.body); } finally { translating = false; }
+  }
+  runPass(document.body);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function(){ runPass(document.body); });
+  }
+  if (typeof MutationObserver === 'function' && document.body) {
+    var obs = new MutationObserver(function(muts) {
+      if (translating) return;
+      translating = true;
+      try {
+        for (var i = 0; i < muts.length; i++) {
+          var m = muts[i];
+          if (m.type === 'characterData') {
+            walkNode(m.target);
+          } else if (m.addedNodes && m.addedNodes.length) {
+            for (var j = 0; j < m.addedNodes.length; j++) walkNode(m.addedNodes[j]);
+          }
+        }
+      } finally {
+        translating = false;
+      }
+    });
+    obs.observe(document.body, { subtree: true, childList: true, characterData: true });
+  }
+})();
+</script>
+<!-- I18N_RUNTIME_END -->
+</body></html>
